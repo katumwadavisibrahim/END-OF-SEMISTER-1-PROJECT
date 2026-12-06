@@ -1,0 +1,410 @@
+* {
+     box-sizing: border-box;
+     margin: 0;
+      padding: 0;
+     }
+     
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f7f3ec;
+    color: #2b2b2b;
+    line-height: 1.6;
+}
+
+/* Background  */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("img/back-img.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3; 
+    z-index: -1;
+}
+
+#resin-p{
+    font-weight: 800;
+    color: #4d4747;
+}
+
+
+
+
+
+a {
+     color: #464fcd;
+     text-decoration: none;
+     
+ }
+
+a:hover {
+     color: rgb(238, 245, 247); 
+}
+h1, h2, h3 {
+    color: #1e1010; 
+}
+.container { 
+    width: 100%;
+     max-width: 1100px;
+      margin: 0; 
+      padding: 25px;
+     }
+.section {
+     padding: 25px 0; 
+}
+.section { 
+    background: #fff; 
+}
+
+.site-header {
+     background: #fff; 
+    border-bottom: 1px solid #e4dccd; 
+}
+
+.text-center {
+     text-align: center; 
+    }
+
+.header-inner {
+  display: flex;  align-items: center;
+  justify-content: space-between; 
+  gap: 0.75rem; 
+  padding-top: 0.9rem;
+   padding-bottom: 0.9rem;
+}
+
+.logo {
+     font-size: 30px;
+     font-weight: 700; 
+     color: #2b2b2b; 
+     text-decoration: none; 
+     letter-spacing: 0.5px;
+     }
+.main-nav { 
+    display: flex;
+     flex-wrap: wrap;
+      gap: 18px
+     }
+
+ 
+/*  MARQUEE  */
+.marquee{
+    background-color: #1d6b32;
+    color: white;
+    padding: 8px;
+    font-weight: bold;
+    font-size: large;
+}
+/* TOP AND PAGE INTRO */
+
+.top {
+    font-size: larger;
+    text-align: center;
+    padding: 50px 0;
+    font-weight: 500;
+  
+}
+
+
+.page-intro {
+    text-align: center;
+    padding: 25px 0 10px;
+}
+
+.page-intro p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #666;
+}
+
+
+/*  BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #8a6d3b;
+    color: white;
+    border: 2px solid #8a6d3b;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #6f562d;
+    color: white;
+    
+}
+
+
+
+.btn:disabled {
+    background-color: #b9a888;
+    cursor: not-allowed;
+}
+
+
+/* CARDS */
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #e4dccd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px #412c2c;
+    flex: 1 1 230px;
+}
+
+.card .btn {
+    margin-bottom: 15px;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    padding: 8px 0;
+    color: #8a6d3b;
+    font-weight: bold;
+}
+
+
+.about-block {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+/*PRODUCT GRID */
+
+.category {
+    padding: 30px 0;
+    border-bottom: 1px solid #e4dccd;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+/* Product card: image + name, description, price */
+.product-card {
+    border-radius: 20px;
+}
+
+/* Zoom the image inside its card when pointed to or touched */
+.product-card:hover .product-img {
+     transform: scale(1.1);
+     }
+.product-card:active .product-img {
+     transform: scale(1.3);
+     }
+.product-card {
+     overflow: hidden;
+     }
+.product-card .product-img {
+     display: block;
+     }
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px 12px;
+    background: #fff;
+    position: relative;
+}
+
+.product-name {
+     font-weight: 700; 
+     font-size: 15px; 
+     color: #1e1010;
+     }
+.product-desc { 
+    font-size: 13px; 
+    color: #3e3939;
+ }
+.product-price {
+     font-weight: 800; 
+    font-size: 16px;
+     color: #8a6d3b;
+      margin-top: 2px; 
+    }
+
+@media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px)  { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+/* 10. HOW TO ORDER */
+
+.how-to-order {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.how-to-order li {
+    margin-bottom: 8px;
+}
+
+.note {
+    font-size: 14px;
+    color: #6767676;
+}
+
+
+/* 11. CONTACT FORM */
+
+.contact-card {
+    background-color: white;
+    max-width: 600px;
+    margin:0 auto 30px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px #ddd;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.optional {
+    font-weight: normal;
+    color: #888;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #8a6d3b;
+    outline: none;
+}
+
+.form-group textarea {
+    height: 140px;
+}
+
+.contact-form .btn {
+    width: 100%;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.message--success {
+    background-color: #e7f5ea;
+    color: #1d6b32;
+}
+
+.message--error {
+    background-color: #fdeaea;
+    color: #9b1c1c;
+}
+
+.direct-contact {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e4dccd;
+}
+
+.direct-contact p {
+    margin-bottom: 5px;
+}
+
+.connect-list {
+    list-style: none;
+    padding: 0;
+}
+
+.connect-list li {
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+
+/* 12. FOOTER */
+
+.footer {
+    background-color: #2b2b2b;
+    color: #ddd;
+    padding: 30px 0;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.footer a {
+    color: #e6d3a8;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+
+.footer-tagline {
+    max-width: 720px;
+    margin: 0 auto 15px;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.copyright {
+    font-size: 14px;
+    color: #aaa;
+}
+
+p{
+    font-size: larger;
+    font-weight: 500;
+}

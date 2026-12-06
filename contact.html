@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Palmaz Collection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Palmaz Collection</a>
+      
+      <nav class="main-nav" aria-label="Main navigation">
+     <button class="btn"><a href="index.html">Home</a></button> 
+        <button class="btn"><a href="shop.html">Shop</a></button>
+        <button class="btn"><a href="resin-art.html">Resin Art</a></button>
+         <button class="btn"><a href="about.html">About Us</a></button>
+        <button class="btn"><a href="contact.html" class="active">Contact Us</a></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="marquee"><marquee behavior="" direction="">We would love to hear from you!</marquee></div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>Send Us a Message</h1>
+        <p>
+          Have a question about a product, need help choosing an outfit or want to order a customised
+          resin art piece? Our team is ready to assist you.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Contact form -->
+      <section class="contact-card">
+        <h2>Contact Palmaz Collection</h2>
+        <p>Fill in the form below and tell us what you are looking for. We will get back to you as soon as possible.</p>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="optional">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" required
+              placeholder="Hello Palmaz Collection, I would like to enquire about..."></textarea>
+          </div>
+
+          <!-- Spam trap: leave empty and hidden -->
+        
+
+          <button type="submit" id="submitBtn" class="btn">Send Message</button>
+        </form>
+
+        <div id="successMessage" class="message message--success" role="status" hidden>
+          Thank you for contacting Palmaz Collection! Your message has been received.
+          We will get back to you as soon as possible.
+        </div>
+        <div id="errorMessage" class="message message--error" role="alert" hidden>
+          Sorry, your message could not be sent. Please try again or contact us directly.
+        </div>
+
+        <div class="direct-contact">
+          <p><strong>Prefer to reach us directly?</strong></p>
+          <p>Email:</p><button class="btn"> <a href="mailto:thelordistrustworthy@gmail.com">CLICK ME</a></button>
+          <p>WhatsApp: <a href="https://wa.me/256765619715" target="_blank" rel="noopener">+256 765 619 715</a></p>
+        </div>
+      </section>
+
+      <!-- Social links -->
+      <section class="connect">
+        <h2>Connect with Us</h2>
+        <ul class="connect-list">
+          <li>TikTok: <a href="https://www.tiktok.com/@maternity.by.palmaz" target="_blank" rel="noopener">@maternity.by.palmaz</a></li>
+          <li>WhatsApp: <a href="https://wa.me/256765619715" target="_blank" rel="noopener">+256 765 619 715</a></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-tagline">
+        Palmaz Collection — Style for Every Stage of Life. Explore our collection of maternity wear,
+        classic women’s clothing, kids’ clothing and creative resin art.
+      </p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="resin-art.html">Resin Art</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <p>Follow us on TikTok: <a href="https://www.tiktok.com/@maternity.by.palmaz" target="_blank" rel="noopener">@maternity.by.palmaz</a></p>
+      <p class="copyright">&copy; 2026 Palmaz Collection. All rights reserved.</p>
+      <p>serviced by Davis.k Junior web developer @Davis.K software company</p>
+    </div>
+  </footer>
+
+  <script>
+    const FORM_ENDPOINT = "https://formspree.io/f/xpprawza";
+
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successMessage = document.getElementById("successMessage");
+    const errorMessage = document.getElementById("errorMessage");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      successMessage.hidden = true;
+      errorMessage.hidden = true;
+
+      const emailOk = form.email.checkValidity();
+      if (!form.fullName.value.trim() || !emailOk ||
+          !form.subject.value.trim() || !form.message.value.trim()) {
+        errorMessage.hidden = false;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: new FormData(form)
+        });
+        if (!response.ok) throw new Error("Request failed");
+        successMessage.hidden = false;
+        form.reset();
+      } catch (err) {
+        errorMessage.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+  </script>
+
+</body>
+</html>
